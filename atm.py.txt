@@ -1,0 +1,49 @@
+# Buggy ATM Example
+
+balance = 25000
+pin = None
+
+# PIN Authentication
+while pin != 1097:
+    pin = int(input("ENTER YOUR PIN: "))  
+    if pin != 1097:
+        print("INVALID PIN. TRY AGAIN")
+
+while True:
+    print("\nWelcome to ATM Service")
+    print("1. Check Balance")
+    print("2. Withdraw Cash")
+    print("3. Deposit Cash")
+    print("4. Quit\n")
+
+    choice = int(input("Enter your choice: "))  
+
+    if choice == 1:
+        print(f"Your balance is Rs.{balance}")
+
+    elif choice == 2:
+        withdraw = int(input("Enter amount to withdraw: "))  
+        if withdraw % 100 != 0:
+            print("Enter amount in multiples of 100")
+        elif withdraw > balance - 1000:
+            print("Insufficient balance")
+        else:
+            balance = balance - withdraw
+            print("Collect your cash")
+            print(f"Current balance = Rs.{balance}")
+
+    elif choice == 3:
+        deposit = int(input("Enter amount to deposit: "))  
+        balance = balance + deposit
+        print(f"Current balance = Rs.{balance}")
+
+    elif choice == 4:
+        print("Thank you for using our ATM service")
+        break
+
+    else:
+        print("Invalid choice")
+
+    transaction = input("Do you want another transaction? (y/n): ")  
+    if transaction == 'n':
+        break
